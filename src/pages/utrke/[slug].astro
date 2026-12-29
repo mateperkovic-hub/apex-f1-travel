@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import utrke from '../../data/utrke.json';
+
+// Ovo kaže sustavu da generira zasebnu HTML stranicu za svaku utrku iz JSON-a
+export function getStaticPaths() {
+  return utrke.map((utrka) => ({
+    params: { slug: utrka.slug },
+    props: { utrka },
+  }));
+}
+
+const { utrka } = Astro.props;
+---
+
+<BaseLayout 
+  title={`${utrka.naziv} – Putovanje iz Hrvatske | APEX F1`}
+  description={utrka.opis}
+>
+  <article class="max-w-5xl mx-auto px-4 py-10 text-white">
+    <a href="/" class="text-red-500 text-sm hover:underline">← Povratak na sve utrke</a>
+
+    <header class="mt-6">
+      <p class="text-xs uppercase tracking-widest text-red-500 font-semibold">
+        {utrka.datum} • {utrka.trajanje} • Mala grupa (max {utrka.ukupnoMjesta})
+      </p>
+      <h1 class="text-3xl md:text-5xl font-bold mt-2">{utrka.naziv}</h1>
+      <p class="text-gray-300 mt-3 max-w-2xl">{utrka.opis}</p>
+    </header>
+
+    <div class="grid md:grid-cols-3 gap-8 mt-8">
+      <!-- Lijeva strana: Slika i itinerar -->
+      <div class="md:col-span-2 space-y-6">
+        <img src={utrka.slika} alt={utrka.naziv} class="w-full rounded-xl object-cover aspect-video bg-zinc-800" />
+        
+        <section>
+          <h2 class="text-2xl font-semibold mb-4">Plan putovanja</h2>
+          <div class="space-y-3">
+            {utrka.itinerar.map((stavka) => (
+              <details class="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
+                <summary class="font-medium cursor-pointer">
+                  <span class="text-red-500 mr-2">Dan {stavka.dan}:</span> {stavka.naslov}
+                </summary>
+                <p class="text-gray-400 text-sm mt-2">{stavka.opis}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <!-- Desna strana: Cijena i rezervacija (sticky) -->
+      <aside class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 h-fit md:sticky md:top-6">
+        <p class="text-sm text-gray-400">Cijena paketa</p>
+        <p class="text-3xl font-bold mt-1">od {utrka.cijenaOd.toLocaleString('hr-HR')} €</p>
+        <p class="text-xs text-red-400 mt-1">
+          Još {utrka.slobodnihMjesta} od {utrka.ukupnoMjesta} slobodnih mjesta
+        </p>
+
+        <div class="mt-5 space-y-2 text-sm text-gray-300 border-t border-zinc-800 pt-4">
+          <p><strong>Staza:</strong> {utrka.staza}</p>
+          <p><strong>Viza:</strong> {utrka.viza}</p>
+          <p><strong>Polasci:</strong> {utrka.polasci.join(', ')}</p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="block text-center w-full mt-6 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-lg transition"
+        >
+          Zatraži ponudu / Rezerviraj
+        </a>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

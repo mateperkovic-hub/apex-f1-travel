@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import utrke from '../data/utrke.json';
+---
+
+<BaseLayout
+  title="Utrke 2027 — APEX F1 TRAVEL"
+  description="Pregled vaneuropskih F1 putovanja za sezonu 2027. Male grupe do 10 osoba, ulaznice za tribine i potpuna logistika."
+>
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <p class="text-sm font-semibold uppercase tracking-widest text-red-500">
+      Kalendar 2027
+    </p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      Vaneuropske utrke 2027
+    </h1>
+    <p class="mt-4 max-w-2xl text-zinc-300">
+      Odaberi utrku za detaljan itinerar, datume, smještaj i cijenu paketa.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {utrke.map((u: {
+        slug?: string;
+        naziv?: string;
+        naslov?: string;
+        lokacija?: string;
+        datum?: string;
+        trajanje?: string;
+        cijena?: string;
+        slika?: string;
+      }) => {
+        const naziv = u.naziv || u.naslov || u.slug || 'Utrka 2027';
+        const href = `/utrke/${u.slug || ''}`;
+        return (
+          <a
+            href={href}
+            class="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70 transition hover:border-red-500/70"
+          >
+            {u.slika && (
+              <div class="aspect-video w-full overflow-hidden bg-zinc-950">
+                <img
+                  src={u.slika}
+                  alt={naziv}
+                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div class="p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
+                {u.datum && <span>{u.datum}</span>}
+                {u.trajanje && <span>• {u.trajanje}</span>}
+              </div>
+              <h2 class="mt-2 text-2xl font-bold text-white">{naziv}</h2>
+              {u.lokacija && <p class="mt-1 text-sm text-zinc-400">{u.lokacija}</p>}
+              <div class="mt-5 flex items-center justify-between border-t border-zinc-800 pt-4 text-sm">
+                <span class="font-semibold text-zinc-200">{u.cijena || 'Na upit'}</span>
+                <span class="font-semibold text-red-400 group-hover:text-red-300">
+                  Detalji →
+                </span>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

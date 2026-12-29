@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import utrke from '../data/utrke.json';
+---
+
+<BaseLayout
+  title="APEX F1 Travel – Vaneuropske Formule 1 utrke 2027 iz Hrvatske"
+  description="Putovanja na Formulu 1 u sezoni 2027: Australija, Japan, Singapur i ostale vaneuropske utrke. Male grupe do 10 osoba, letovi, hoteli i ulaznice."
+>
+  <!-- Hero sekcija -->
+  <section class="relative overflow-hidden border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28">
+      <p class="text-red-500 text-xs md:text-sm font-semibold uppercase tracking-widest mb-4">
+        Ekskluzivna putovanja • Male grupe do 10 osoba
+      </p>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight max-w-3xl leading-tight">
+        F1 Svjetska Turneja 2027
+      </h1>
+      <p class="text-zinc-300 text-base md:text-lg max-w-2xl mt-5">
+        Doživi najprestižnije vaneuropske utrke Formule 1 uz provjerene hotele,
+        3-dnevne ulaznice za tribine i potpunu logistiku s polascima iz Zagreba, Beča i Budimpešte.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-8">
+        <a
+          href="#utrke"
+          class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition"
+        >
+          Istraži utrke →
+        </a>
+        <a
+          href="/kontakt"
+          class="border border-zinc-700 hover:border-zinc-500 text-white font-semibold px-6 py-3 rounded-lg transition"
+        >
+          Zatraži ponudu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prednosti -->
+  <section class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-6 border-b border-zinc-800">
+    <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5">
+      <p class="text-red-500 font-bold text-lg">15 Vaneuropskih utrka</p>
+      <p class="text-zinc-400 text-sm mt-1">Australija, Japan, Singapur, Abu Dhabi i ostali spektakli sezone 2027.</p>
+    </div>
+    <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5">
+      <p class="text-red-500 font-bold text-lg">Maksimalno 10 putnika</p>
+      <p class="text-zinc-400 text-sm mt-1">Bez masovnog turizma — fleksibilna, mala grupa i osobni pristup.</p>
+    </div>
+    <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5">
+      <p class="text-red-500 font-bold text-lg">Kompletna logistika</p>
+      <p class="text-zinc-400 text-sm mt-1">Letovi, transferi, hoteli, podrška za vize i pratnja voditelja.</p>
+    </div>
+  </section>
+
+  <!-- Lista utrka (automatski iz src/data/utrke.json) -->
+  <section id="utrke" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="mb-10">
+      <h2 class="text-3xl font-bold">Preporučene vaneuropske utrke 2027</h2>
+      <p class="text-zinc-400 mt-2">Odaberi utrku za detaljan itinerar, uvjete vize i cijene paketa.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {utrke.map((utrka) => (
+        <a
+          href={`/utrke/${utrka.slug}/`}
+          class="group bg-zinc-900 border border-zinc-800 hover:border-red-600/60 rounded-2xl overflow-hidden flex flex-col transition"
+        >
+          <div class="relative aspect-video overflow-hidden bg-zinc-800">
+            <img
+              src={utrka.slika}
+              alt={utrka.naziv}
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              loading="lazy"
+            />
+            <span class="absolute top-3 left-3 bg-zinc-950/85 text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Još {utrka.slobodnihMjesta} mjesta
+            </span>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-xs text-red-500 font-semibold uppercase tracking-wide">
+              {utrka.datum} • {utrka.trajanje}
+            </p>
+            <h3 class="text-xl font-bold mt-1">{utrka.naziv}</h3>
+            <p class="text-zinc-400 text-sm mt-1">{utrka.lokacija}</p>
+
+            <div class="mt-auto pt-5 flex items-center justify-between border-t border-zinc-800">
+              <p class="text-lg font-bold">od {utrka.cijenaOd.toLocaleString('hr-HR')} €</p>
+              <span class="text-sm font-medium text-red-500 group-hover:translate-x-1 transition">
+                Detalji →
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

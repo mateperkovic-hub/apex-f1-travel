@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "australija-2027",
+    "naziv": "VN Australije 2027",
+    "lokacija": "Melbourne, Australija",
+    "staza": "Albert Park Circuit",
+    "datum": "02. – 04. 04. 2027.",
+    "trajanje": "7 dana",
+    "cijenaOd": 5850,
+    "slobodnihMjesta": 3,
+    "ukupnoMjesta": 10,
+    "viza": "Potrebna eVisitor viza (besplatna, uključena podrška)",
+    "polasci": ["Zagreb (ZAG)", "Beč (VIE)", "Budimpešta (BUD)"],
+    "slika": "/images/australija-2027.jpg",
+    "opis": "Ekskluzivno putovanje u maloj grupi do 10 osoba na otvaranje sezone u Melbourneu uz Grandstand ulaznice i hotel 4*.",
+    "itinerar": [
+      { "dan": 1, "naslov": "Polazak iz Europe", "opis": "Let iz Zagreba/Beča prema Melbourneu s presjedanjem." },
+      { "dan": 2, "naslov": "Dolazak u Melbourne", "opis": "Transfer u hotel u centru (CBD), prijava i slobodan odmor." },
+      { "dan": 3, "naslov": "Grad i F1 atmosfera", "opis": "Razgled Southbanka i upoznavanje sa zonom oko Albert Parka." },
+      { "dan": 4, "naslov": "Petak – Treninzi", "opis": "Prvi treninzi i pripreme na stazi uz pristup tribini." },
+      { "dan": 5, "naslov": "Subota – Kvalifikacije", "opis": "Trening i borba za pole position." },
+      { "dan": 6, "naslov": "Nedjelja – Utrka", "opis": "Glavna utrka VN Australije 2027 i večernje druženje." },
+      { "dan": 7, "naslov": "Povratak", "opis": "Odjava iz hotela, transfer na aerodrom i let za Europu." }
+    ]
+  },
+  {
+    "slug": "japan-2027",
+    "naziv": "VN Japana 2027",
+    "lokacija": "Suzuka, Japan",
+    "staza": "Suzuka Circuit",
+    "datum": "09. – 11. 04. 2027.",
+    "trajanje": "7 dana",
+    "cijenaOd": 4950,
+    "slobodnihMjesta": 6,
+    "ukupnoMjesta": 10,
+    "viza": "Nije potrebna za HR državljane (do 90 dana)",
+    "polasci": ["Zagreb (ZAG)", "Beč (VIE)", "Frankfurt (FRA)"],
+    "slika": "/images/japan-2027.jpg",
+    "opis": "Jedna od najlegendarnijih staza svijeta u vrijeme cvatnje trešanja, uz brze vlakove i stručnog voditelja.",
+    "itinerar": [
+      { "dan": 1, "naslov": "Polazak za Japan", "opis": "Noćni let iz Zagreba/Beča prema Tokiju ili Nagoyi." },
+      { "dan": 2, "naslov": "Dolazak i transfer", "opis": "Prijava u hotel, upoznavanje kvarta i večera dobrodošlice." },
+      { "dan": 3, "naslov": "Kultura i priprema", "opis": "Slobodan dan za razgled i vožnju brzim vlakom (Shinkansen)." },
+      { "dan": 4, "naslov": "Petak – Treninzi", "opis": "Prvi izlazak bolida na legendarnu osmicu u Suzuci." },
+      { "dan": 5, "naslov": "Subota – Kvalifikacije", "opis": "Uzbudljive kvalifikacije i slobodno vrijeme navečer." },
+      { "dan": 6, "naslov": "Nedjelja – Utrka", "opis": "VN Japana 2027 na jednoj od najdražih staza vozača." },
+      { "dan": 7, "naslov": "Povratak u Europu", "opis": "Transfer do zračne luke i povratni let." }
+    ]
+  }
+]

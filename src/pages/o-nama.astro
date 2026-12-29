@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="O nama — APEX F1 TRAVEL"
+  description="Ekskluzivna grupna putovanja na vaneuropske utrke Formule 1 u sezoni 2027. Male grupe do 10 putnika i potpuna logistika."
+>
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <p class="text-sm font-semibold uppercase tracking-widest text-red-500">
+      O nama
+    </p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      F1 putovanja bez masovnog turizma
+    </h1>
+    <p class="mt-6 max-w-3xl text-lg text-zinc-300">
+      APEX F1 TRAVEL organizira mala, pažljivo vođena putovanja na najatraktivnije
+      vaneuropske utrke sezone 2027. Fokus je na provjerenom smještaju, dobrim
+      pozicijama na tribinama i logistici koja štedi vrijeme.
+    </p>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/70 p-6">
+        <div class="text-2xl font-bold text-white">Do 10</div>
+        <p class="mt-2 text-sm text-zinc-400">
+          Maksimalan broj putnika po grupi za brže transfere i fleksibilan ritam.
+        </p>
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/70 p-6">
+        <div class="text-2xl font-bold text-white">3-dnevne</div>
+        <p class="mt-2 text-sm text-zinc-400">
+          Ulaznice za tribine uključene u pakete, uz jasne opcije nadogradnje.
+        </p>
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/70 p-6">
+        <div class="text-2xl font-bold text-white">Polasci</div>
+        <p class="mt-2 text-sm text-zinc-400">
+          Koordinacija letova i dolazaka s polazištima iz Zagreba, Beča i Budimpešte.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-wrap gap-4">
+      <a
+        href="/utrke-2027"
+        class="rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-500"
+      >
+        Pregled utrka 2027
+      </a>
+      <a
+        href="/kontakt"
+        class="rounded-lg border border-zinc-700 px-5 py-3 text-sm font-semibold text-white transition hover:border-zinc-500"
+      >
+        Zatraži ponudu
+      </a>
+    </div>
+  </section>
+</BaseLayout>

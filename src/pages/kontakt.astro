@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import utrke from '../data/utrke.json';
+---
+
+<BaseLayout
+  title="Kontakt — APEX F1 TRAVEL"
+  description="Pošaljite upit za grupna F1 putovanja 2027. Odgovaramo s dostupnošću, letovima i opcijama smještaja."
+>
+  <section class="mx-auto max-w-3xl px-6 py-16">
+    <p class="text-sm font-semibold uppercase tracking-widest text-red-500">
+      Kontakt
+    </p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-white">
+      Zatraži ponudu za 2027
+    </h1>
+    <p class="mt-4 text-zinc-300">
+      Odaberi utrku i broj putnika. Za statički hosting na Cloudflare Pagesu
+      forma otvara pripremljeni e-mail upit (ili je kasnije možeš spojiti na
+      Cloudflare Workers / Formspree).
+    </p>
+
+    <form
+      id="ponuda-form"
+      class="mt-10 space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 sm:p-8"
+    >
+      <div>
+        <label for="ime" class="block text-sm font-medium text-zinc-200">
+          Ime i prezime
+        </label>
+        <input
+          id="ime"
+          name="ime"
+          type="text"
+          required
+          class="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-white focus:border-red-500 focus:outline-none"
+        />
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="email" class="block text-sm font-medium text-zinc-200">
+            E-mail
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            class="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-white focus:border-red-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="putnici" class="block text-sm font-medium text-zinc-200">
+            Broj osoba
+          </label>
+          <input
+            id="putnici"
+            name="putnici"
+            type="number"
+            min="1"
+            max="10"
+            value="2"
+            class="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-white focus:border-red-500 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="utrka" class="block text-sm font-medium text-zinc-200">
+          Utrka
+        </label>
+        <select
+          id="utrka"
+          name="utrka"
+          class="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-white focus:border-red-500 focus:outline-none"
+        >
+          {utrke.map((u: { naziv?: string; slug?: string }) => (
+            <option value={u.naziv || u.slug}>{u.naziv || u.slug}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="poruka" class="block text-sm font-medium text-zinc-200">
+          Napomena (polazište, tip tribina, soba)
+        </label>
+        <textarea
+          id="poruka"
+          name="poruka"
+          rows="4"
+          class="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-white focus:border-red-500 focus:outline-none"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-500 sm:w-auto"
+      >
+        Pošalji upit
+      </button>
+    </form>
+  </section>
+
+  <script is:inline>
+    const form = document.getElementById('ponuda-form');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const subject = encodeURIComponent(`Upit APEX F1 TRAVEL: ${data.get('utrka')}`);
+      const body = encodeURIComponent(
+        `Ime: ${data.get('ime')}\nE-mail: ${data.get('email')}\nOsoba: ${data.get('putnici')}\nUtrka: ${data.get('utrka')}\n\n${data.get('poruka') || ''}`
+      );
+      window.location.href = `mailto:info@apex-f1-tours.hr?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>
